@@ -29,6 +29,7 @@ import { lectorDeCadena } from "@/lib/lector";
 import { Historial } from "@/components/Historial";
 import { FirmaMultisig } from "@/components/FirmaMultisig";
 import { Bridge } from "@/components/Bridge";
+import { Reveal } from "@/components/site/Reveal";
 
 const builder = new SettlementBuilder();
 const CADENA = CADENAS[133];
@@ -176,9 +177,13 @@ export default function Page() {
     setConfig((previo) => ({ ...previo, rigs: previo.rigs.filter((_, i) => i !== index) }));
 
   return (
-    <div className="contenedor">
+    <div className="contenedor" id="top">
       <header className="principal">
-        <h1>HashPool</h1>
+        <div className="fondo-grid bg-grid" aria-hidden="true" />
+        <div className="eyebrow">Auditable mining payouts</div>
+        <h1>
+          Rewards split by the work <em>done.</em>
+        </h1>
         <p>
           Infrastructure micro-pools. Mining rewards are split by the work each rig actually did, approved by the partners with their multisig, and the chain checks that the books balance before a single wei moves.
         </p>
@@ -214,7 +219,7 @@ export default function Page() {
       </header>
 
       <div className="grilla">
-        <div>
+        <Reveal id="pool">
           <ConfiguracionEconomica config={config} setConfig={setConfig} />
           <Equipos
             config={config}
@@ -222,9 +227,9 @@ export default function Page() {
             quitarEquipo={quitarEquipo}
             agregarEquipo={agregarEquipo}
           />
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal id="reparto">
           <Telemetria
             config={config}
             estados={estados}
@@ -258,12 +263,12 @@ export default function Page() {
             splitterAddress={splitterAddress}
             moneda={CADENA.moneda}
           />
-        </div>
+        </Reveal>
       </div>
 
-      <footer className="pie">
+      <div className="pie">
         The hardware and telemetry data on this screen are demo data, editable here. The payout calculation, the audit hash and the transaction that gets signed are real: the interface runs exactly the same engine that the tests cover and the contract enforces.
-      </footer>
+      </div>
     </div>
   );
 }
